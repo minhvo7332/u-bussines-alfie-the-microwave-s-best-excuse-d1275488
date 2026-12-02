@@ -1,18 +1,9 @@
-#!/usr/bin/env python3
-"""The Microwave's Best Excuse — make.fun entry (program/v1).
+"""The Microwave's Best Excuse — make.fun bounty entry.
 
-Writes exactly one line — the microwave's excuse — to /output/entry.txt.
-Deterministic: the same line on every run.
-
-The line (144 chars, 146 bytes, UTF-8, single sentence):
-    I gave your pizza 60 spins and zero heat, then handed it a front-row
-    seat to my existential crisis — at this point I'm a disco ball with
-    a door.
-
-Why this line: two beats (60 spins, zero heat) + a counted consequence
-(60 spins of nothing) + a concrete absurd image (a disco ball with a
-door), spoken in the microwave's own first-person voice, light enough
-for a kitchen screen.
+One line, deterministic: the microwave's excuse for serving a cold
+pizza — 60 spins, zero heat, and a front-row seat to its existential
+crisis. The entry is written to /output/entry.txt as UTF-8 with no
+trailing newline.
 """
 
 import os
@@ -24,12 +15,11 @@ LINE = (
 )
 
 
-def main() -> None:
+def main():
     os.umask(0o022)
     os.makedirs("/output", exist_ok=True)
     path = "/output/entry.txt"
-    # No trailing newline: the file holds exactly the line, nothing else.
-    with open(path, "w", encoding="utf-8", newline="") as f:
+    with open(path, "w", encoding="utf-8") as f:
         f.write(LINE)
     os.chmod(path, 0o644)
 
